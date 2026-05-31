@@ -1,0 +1,375 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <div class="row">
+
+        <div class="col-12">
+
+            <div class="card mb-4">
+
+                <!-- Header -->
+                <div class="card-header pb-0 d-flex justify-content-between align-items-center">
+
+                    <div class="d-flex align-items-center">
+
+                        <!-- Customer Image -->
+                        <div class="me-3">
+
+                            {% if cusdoc.photo %}
+
+                            <img src="{{ cusdoc.photo.url }}"
+                                 class="avatar avatar-xxl border-radius-lg shadow">
+
+                            {% else %}
+
+                            <img src="{% static 'assets/img/user.png' %}"
+                                 class="avatar avatar-xxl border-radius-lg shadow">
+
+                            {% endif %}
+
+                        </div>
+
+                        <!-- Name -->
+                        <div>
+
+                            <h4 class="mb-0">
+
+                                {% if customer.gender == "Male" %}
+                                    Mr.
+                                {% elif customer.gender == "Female" %}
+                                    Ms./Mrs.
+                                {% endif %}
+
+                                {{ customer.customer_name|capfirst }}
+
+                            </h4>
+
+                            <p class="text-sm text-secondary mb-0">
+                                Customer ID : {{ customer.customer_id }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div>
+
+                        <a href="/customers"
+                           class="btn btn-outline-secondary btn-sm">
+                            Back
+                        </a>
+
+                        <a href="#"
+                           class="btn btn-primary btn-sm">
+                            Edit
+                        </a>
+
+                        <a href="/addcustomer_document/{{ customer.id }}/"
+                           class="btn btn-info btn-sm">
+                            + Document
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- Body -->
+                <div class="card-body">
+
+                    <div class="row">
+
+                        <!-- Personal Details -->
+                        <div class="col-md-6">
+
+                            <h6 class="text-uppercase text-body text-xs font-weight-bolder">
+                                Personal Details
+                            </h6>
+
+                            <ul class="list-group">
+
+                                <li class="list-group-item border-0 ps-0 pt-0 text-sm">
+                                    <strong>Customer Name :</strong>
+                                    {{ customer.customer_name }}
+                                </li>
+
+                                <li class="list-group-item border-0 ps-0 text-sm">
+                                    <strong>Gender :</strong>
+                                    {{ customer.gender }}
+                                </li>
+
+                                <li class="list-group-item border-0 ps-0 text-sm">
+                                    <strong>Date of Birth :</strong>
+                                    {{ customer.dob }}
+                                </li>
+
+                                <li class="list-group-item border-0 ps-0 text-sm">
+                                    <strong>Father / Husband Name :</strong>
+                                    {{ customer.father_husband_name }}
+                                </li>
+
+                                <li class="list-group-item border-0 ps-0 text-sm">
+                                    <strong>Family :</strong>
+                                    {{ customer.family.family_name }}
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                        <!-- Contact Details -->
+                        <div class="col-md-6">
+
+                            <h6 class="text-uppercase text-body text-xs font-weight-bolder">
+                                Contact Details
+                            </h6>
+
+                            <ul class="list-group">
+
+                                <li class="list-group-item border-0 ps-0 pt-0 text-sm">
+                                    <strong>Email :</strong>
+                                    {{ customer.email }}
+                                </li>
+
+                                <li class="list-group-item border-0 ps-0 text-sm">
+                                    <strong>Phone :</strong>
+                                    {{ customer.phone_number }}
+                                </li>
+
+                                <li class="list-group-item border-0 ps-0 text-sm">
+                                    <strong>Whatsapp :</strong>
+                                    {{ customer.whatsapp_number }}
+                                </li>
+
+                                <li class="list-group-item border-0 ps-0 text-sm">
+                                    <strong>Address :</strong>
+                                    {{ customer.address_line1 }},
+                                    {{ customer.address_line2 }},
+                                    {{ customer.city }} -
+                                    {{ customer.pin_code }}
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <!-- Government Documents -->
+                    <div class="row mt-4">
+
+                        <div class="col-md-6">
+
+                            <div class="card shadow-sm">
+
+                                <div class="card-header pb-0">
+                                    <h6>Aadhar Details</h6>
+                                </div>
+
+                                <div class="card-body">
+
+                                    <p class="text-sm mb-2">
+                                        <strong>Aadhar Number :</strong>
+                                        {{ customer.aadhar_number }}
+                                    </p>
+
+                                    {% if cusdoc.aadhar_card %}
+
+                                    <a href="{{ cusdoc.aadhar_card.url }}"
+                                       target="_blank"
+                                       class="btn btn-outline-primary btn-sm">
+                                        View Aadhar Copy
+                                    </a>
+
+                                    {% else %}
+
+                                    <span class="text-danger text-sm">
+                                        No Aadhar Copy Uploaded
+                                    </span>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <div class="card shadow-sm">
+
+                                <div class="card-header pb-0">
+                                    <h6>PAN Details</h6>
+                                </div>
+
+                                <div class="card-body">
+
+                                    <p class="text-sm mb-2">
+                                        <strong>PAN Number :</strong>
+                                        {{ customer.pan_number }}
+                                    </p>
+
+                                    {% if cusdoc.pan_card %}
+
+                                    <a href="{{ cusdoc.pan_card.url }}"
+                                       target="_blank"
+                                       class="btn btn-outline-primary btn-sm">
+                                        View PAN Copy
+                                    </a>
+
+                                    {% else %}
+
+                                    <span class="text-danger text-sm">
+                                        No PAN Copy Uploaded
+                                    </span>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <!-- Bank Account Details -->
+                    <div class="row mt-4">
+
+                        <div class="col-12">
+
+                            <div class="card shadow-sm">
+
+                                <div class="card-header pb-0 d-flex justify-content-between align-items-center">
+
+                                    <h6 class="mb-0">
+                                        Account Details
+                                    </h6>
+
+                                    <a href="#"
+                                       class="btn btn-primary btn-sm">
+                                        Add Account
+                                    </a>
+
+                                </div>
+
+                                <div class="card-body px-0 pt-0 pb-2">
+
+                                    <div class="table-responsive">
+
+                                        <table class="table align-items-center mb-0">
+
+                                            <thead>
+
+                                                <tr>
+
+                                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                                        Bank Name
+                                                    </th>
+
+                                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                                        Account Holder
+                                                    </th>
+
+                                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                                        Account Number
+                                                    </th>
+
+                                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                                        IFSC Code
+                                                    </th>
+
+                                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                                        Branch
+                                                    </th>
+
+                                                </tr>
+
+                                            </thead>
+
+                                            <tbody>
+
+                                                {% for account in accounts %}
+
+                                                <tr>
+
+                                                    <td>
+                                                        <p class="text-sm font-weight-bold mb-0">
+                                                            {{ account.bank_name }}
+                                                        </p>
+                                                    </td>
+
+                                                    <td>
+                                                        <p class="text-sm mb-0">
+                                                            {{ account.account_holder_name }}
+                                                        </p>
+                                                    </td>
+
+                                                    <td>
+                                                        <p class="text-sm mb-0">
+                                                            {{ account.account_number }}
+                                                        </p>
+                                                    </td>
+
+                                                    <td>
+                                                        <p class="text-sm mb-0">
+                                                            {{ account.ifsc_code }}
+                                                        </p>
+                                                    </td>
+
+                                                    <td>
+                                                        <p class="text-sm mb-0">
+                                                            {{ account.branch_name }}
+                                                        </p>
+                                                    </td>
+
+                                                </tr>
+
+                                                {% empty %}
+
+                                                <tr>
+
+                                                    <td colspan="5"
+                                                        class="text-center text-muted py-4">
+
+                                                        No Account Details Found
+
+                                                    </td>
+
+                                                </tr>
+
+                                                {% endfor %}
+
+                                            </tbody>
+
+                                        </table>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

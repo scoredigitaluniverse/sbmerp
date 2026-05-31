@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+<!-- jQuery (required) -->
+
+
+{% block content %}
+
+    <div class="container-fluid py-4">
+      <div class="row">
+        <div class="col-12">
+          <div class="card mb-4">
+            <div class="card-header pb-0 d-flex justify-content-between align-items-center">
+  <h6 class="mb-0">Customers table</h6>
+  <a class="btn btn btn-primary btn-sm" href="/add_customer">Add Customer</a>
+</div>
+
+            <div class="card-body px-0 pt-0 pb-2">
+              <div class="table-responsive p-0">
+                <table id="authorsTable" class="table align-items-center mb-0">
+                  <thead>
+                    <tr>
+                      <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-9">Customer ID</th>
+                      <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Customer</th>
+                      <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Family</th>
+                      <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Status</th>
+                      <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Enrolled</th>
+                      <th class="text-secondary opacity-7"></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for customer in customers %}
+                    <tr data-href="{% url 'customer_detail' customer.id %}" style="cursor: pointer;" onclick="window.location='{% url 'customer_detail' customer.id %}'">
+                      <td class="align-middle text-center">
+                        <span class="text-secondary text-xs font-weight-bold">{{ customer.customer_id }}</span>
+                      </td>
+                      <td>
+                        <div class="d-flex px-2 py-1">
+                          <div class="d-flex flex-column justify-content-center">
+                            <h6 class="mb-0 text-sm">{% if customer.gender == "Male" %}Mr.{{ customer.customer_name| capfirst}} {% elif customer.gender == "Female" %}Ms./Mrs {{ customer.customer_name| capfirst}} {% else %}{{ customer.customer_name| capfirst}}{% endif %}-({{ customer.customer_id }})</h6>
+                            <p class="text-xs text-secondary mb-0">{{ customer.email }}</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <p class="text-xs font-weight-bold mb-0">{{ customer.family.family_name }}</p>
+                        <p class="text-xs text-secondary mb-0">Family</p>
+                      </td>
+                      <td class="align-middle text-center text-sm">
+                        {% if customer.is_active %}
+                        <span class="badge badge-sm bg-gradient-success">Online</span>
+                        {% else %}
+                        <span class="badge badge-sm bg-gradient-danger">Offline</span>
+                        {% endif %}
+                      </td>
+                      <td class="align-middle text-center">
+                        <span class="text-secondary text-xs font-weight-bold">{{ customer.created_at|date:"d/m/Y" }}</span>
+                      </td>
+                      <td class="align-middle">
+                        <a href="javascript:;" class="text-secondary font-weight-bold text-xs" data-toggle="tooltip" data-original-title="Edit user">
+                          Edit
+                        </a>
+                      </td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="footer pt-3  ">
+        <div class="container-fluid">
+          <div class="row align-items-center justify-content-lg-between">
+            <div class="col-lg-6 mb-lg-0 mb-4">
+              <div class="copyright text-center text-sm text-muted text-lg-start">
+                © <script>
+                  document.write(new Date().getFullYear())
+                </script>,
+                made with <i class="fa fa-heart"></i> by
+                <a href="#" class="font-weight-bold" target="_blank">Score</a>
+                for a better web.
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  {% endblock %}
+  

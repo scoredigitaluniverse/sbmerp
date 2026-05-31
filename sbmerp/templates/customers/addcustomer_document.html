@@ -1,0 +1,331 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-10">
+
+            <div class="card shadow-lg border-0">
+                <form method="POST"
+                          enctype="multipart/form-data">
+
+                        {% csrf_token %}
+
+                <!-- Header -->
+                <div class="card-header bg-gradient-primary text-white p-4">
+
+                    <div class="d-flex align-items-center">
+
+                        <!-- Profile Photo -->
+                        <div class="position-relative me-4 text-center">
+
+                            <img id="photoPreview"
+                                 src="{% static 'assets/img/user.png' %}"
+                                 class="avatar avatar-xxl border border-3 border-white shadow-lg">
+
+                            <br>
+
+                            <!-- Upload Button -->
+                            <label for="photoUpload"
+                                   class="btn btn-sm btn-light mt-2">
+
+                                <i class="fa fa-camera" style="font-size: 1.10rem;"></i>
+                                Upload Photo
+
+                            </label>
+
+                            <!-- File Input -->
+                            <input type="file"
+                                   id="photoUpload"
+                                   name="photo"
+                                   accept="image/*"
+                                   style="display:none;">
+
+                            <!-- File Name -->
+                            <div id="photoFileName"
+                                 class="text-xs text-white mt-2">
+                            </div>
+
+                        </div>
+
+                        <div>
+
+                            <h3 class="mb-1 text-white">
+                                Customer Document Upload
+                            </h3>
+
+                            <p class="mb-0 text-white opacity-8">
+                                Upload Photo, Aadhar & PAN Details
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Body -->
+                <div class="card-body p-4">
+
+                    <!-- FORM -->
+                    
+
+                        <div class="row">
+
+                            <!-- Aadhar -->
+                            <div class="col-md-6 mb-4">
+
+                                <div class="card border shadow-sm">
+
+                                    <div class="card-header bg-light">
+
+                                        <h6 class="mb-0">
+                                            Aadhar Details
+                                        </h6>
+
+                                    </div>
+
+                                    <div class="card-body">
+
+                                        <div class="upload-box text-center p-4 border border-dashed rounded">
+
+                                            <img id="aadharPreview"
+                                                 src="{% static 'assets/img/upload.png' %}"
+                                                 class="img-fluid mb-3"
+                                                 style="max-height:150px;">
+
+                                            <br>
+
+                                            <label for="aadharUpload"
+                                                   class="btn btn-outline-primary btn-sm">
+
+                                                Upload Aadhar
+
+                                            </label>
+
+                                            <input type="file"
+                                                   id="aadharUpload"
+                                                   name="aadhar_copy"
+                                                   accept="image/*,.pdf"
+                                                   style="display:none;">
+
+                                            <!-- File Name -->
+                                            <div id="aadharFileName"
+                                                 class="text-xs text-muted mt-3">
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- PAN -->
+                            <div class="col-md-6 mb-4">
+
+                                <div class="card border shadow-sm">
+
+                                    <div class="card-header bg-light">
+
+                                        <h6 class="mb-0">
+                                            PAN Details
+                                        </h6>
+
+                                    </div>
+
+                                    <div class="card-body">
+
+                                        <div class="upload-box text-center p-4 border border-dashed rounded">
+
+                                            <img id="panPreview"
+                                                 src="{% static 'assets/img/upload.png' %}"
+                                                 class="img-fluid mb-3"
+                                                 style="max-height:150px;">
+
+                                            <br>
+
+                                            <label for="panUpload"
+                                                   class="btn btn-outline-primary btn-sm">
+
+                                                Upload PAN
+
+                                            </label>
+
+                                            <input type="file"
+                                                   id="panUpload"
+                                                   name="pan_copy"
+                                                   accept="image/*,.pdf"
+                                                   style="display:none;">
+
+                                            <!-- File Name -->
+                                            <div id="panFileName"
+                                                 class="text-xs text-muted mt-3">
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="text-end mt-4">
+
+                            <button type="reset"
+                                    class="btn btn-light">
+
+                                Reset
+
+                            </button>
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+
+                                Save Customer
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ============================ -->
+<!-- JavaScript -->
+<!-- ============================ -->
+
+<script>
+
+    // ============================
+    // File Preview Function
+    // ============================
+    function previewFile(inputId, previewId, fileNameId) {
+
+        const input = document.getElementById(inputId);
+
+        input.addEventListener('change', function(event) {
+
+            const file = event.target.files[0];
+
+            if(file) {
+
+                // ====================
+                // File Size
+                // ====================
+                let size = file.size;
+                let fileSize = '';
+
+                if(size < 1024) {
+
+                    fileSize = size + ' Bytes';
+
+                }
+                else if(size < (1024 * 1024)) {
+
+                    fileSize = (size / 1024).toFixed(2) + ' KB';
+
+                }
+                else {
+
+                    fileSize = (size / (1024 * 1024)).toFixed(2) + ' MB';
+
+                }
+
+                // ====================
+                // File Name
+                // ====================
+                document.getElementById(fileNameId).innerHTML =
+
+                    '<strong>' + file.name + '</strong><br>' +
+                    fileSize;
+
+                // ====================
+                // Image Preview
+                // ====================
+                if(file.type.startsWith('image/')) {
+
+                    const reader = new FileReader();
+
+                    reader.onload = function(e) {
+
+                        document.getElementById(previewId).src =
+                            e.target.result;
+
+                    };
+
+                    reader.readAsDataURL(file);
+
+                }
+
+            }
+
+        });
+
+    }
+
+    // ============================
+    // Call Functions
+    // ============================
+
+    previewFile(
+        'photoUpload',
+        'photoPreview',
+        'photoFileName'
+    );
+
+    previewFile(
+        'aadharUpload',
+        'aadharPreview',
+        'aadharFileName'
+    );
+
+    previewFile(
+        'panUpload',
+        'panPreview',
+        'panFileName'
+    );
+
+</script>
+
+<!-- ============================ -->
+<!-- CSS -->
+<!-- ============================ -->
+
+<style>
+
+    .border-dashed {
+        border-style: dashed !important;
+    }
+
+    .upload-box {
+        transition: 0.3s;
+        background: #f8f9fa;
+    }
+
+    .upload-box:hover {
+        background: #eef4ff;
+        border-color: #5e72e4 !important;
+    }
+
+</style>
+
+{% endblock %}

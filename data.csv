@@ -1,0 +1,4 @@
+id,customer_id,customer_name,gender,dob,email,address_line1,address_line2,city,pin_code,aadhar_number,pan_number,phone_number,whatsapp_number,created_at,is_active,family_id,father_husband_name
+2,CUST0001,prakash,Male,2001-06-06,prakashpythceo662001@gmail.com,"7B,S.R.Suriya Complex,Canara Bank opposite,Near old Bus stand.",,virudhunagar,626001,78906543212343256,FHE4567,9789176547,9789176547,2026-05-26 05:24:03.208598,1,1,Marikani
+3,CUST0002,S.Balamurugan,Male,1980-12-03,sbm3137@gmail.com,"22 ,Mariappan street",Muthuraman patti,Virudhunagar,626001,614942424890,FHE4566,94428392697,7598337269,2026-05-26 12:33:43.594846,1,2,I.Selvaraj
+4,,,,,,,,,,,,,,,,,
