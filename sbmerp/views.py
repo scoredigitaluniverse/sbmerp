@@ -13,7 +13,7 @@ def dashboard(request):
     return render(request, 'dashboard.html',{'active_page':'dashboard','prd':prd,'pfd':pfd,'cus_active':cus_active})
 def customers_view(request):
     cus=Customer.objects.all()
-    return render(request, 'customers/customers_view.html',{'active_page':'customers_view','customers':cus,'cus_active':cus_active})
+    return render(request, 'customers/customers_view.html',{'active_page':'customers_view','customers':cus})
 def add_customer(request):
     family=Family.objects.all()
     last_customer = Customer.objects.order_by('-id').first()
