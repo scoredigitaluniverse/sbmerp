@@ -67,11 +67,19 @@
                            class="btn btn-primary btn-sm">
                             Edit
                         </a>
+                        {% if cusdoc.aadhar_card or cusdoc.pan_card %}
+                        <a href="#"
+                           class="btn btn-secondary btn-sm">
+                            It's Done
+                        </a>
+                        {% else %}
 
                         <a href="/addcustomer_document/{{ customer.id }}/"
                            class="btn btn-info btn-sm">
                             + Document
                         </a>
+                        {% endif %}
+
 
                     </div>
 
@@ -254,10 +262,11 @@
                                         Account Details
                                     </h6>
 
-                                    <a href="#"
-                                       class="btn btn-primary btn-sm">
-                                        Add Account
-                                    </a>
+                                    <button class="btn btn-primary btn-sm"
+        data-bs-toggle="modal"
+        data-bs-target="#accountModal">
+    Add Account
+</button>
 
                                 </div>
 
@@ -272,11 +281,11 @@
                                                 <tr>
 
                                                     <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                        Bank Name
+                                                        Ledger No
                                                     </th>
 
                                                     <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                        Account Holder
+                                                        Account Type
                                                     </th>
 
                                                     <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
@@ -284,12 +293,17 @@
                                                     </th>
 
                                                     <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                        IFSC Code
+                                                        Open Date
                                                     </th>
 
                                                     <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                        Branch
+                                                        Closing Date
                                                     </th>
+
+                                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                                        Amount
+                                                    </th>
+
 
                                                 </tr>
 
@@ -302,32 +316,37 @@
                                                 <tr>
 
                                                     <td>
-                                                        <p class="text-sm font-weight-bold mb-0">
-                                                            {{ account.bank_name }}
+                                                        <p class="text-xxs font-weight-bold mb-0">
+                                                            {{ account.ledger_no }}
                                                         </p>
                                                     </td>
 
                                                     <td>
                                                         <p class="text-sm mb-0">
-                                                            {{ account.account_holder_name }}
+                                                            {{ account.account_type }}
                                                         </p>
                                                     </td>
 
                                                     <td>
                                                         <p class="text-sm mb-0">
-                                                            {{ account.account_number }}
+                                                            {{ account.account_no }}
                                                         </p>
                                                     </td>
 
                                                     <td>
                                                         <p class="text-sm mb-0">
-                                                            {{ account.ifsc_code }}
+                                                            {{ account.open_date }}
                                                         </p>
                                                     </td>
 
                                                     <td>
                                                         <p class="text-sm mb-0">
-                                                            {{ account.branch_name }}
+                                                            {{ account.closing_date }}
+                                                        </p>
+                                                    </td>
+                                                    <td>
+                                                        <p class="text-sm mb-0">
+                                                            {{ account.amount }}
                                                         </p>
                                                     </td>
 
@@ -370,6 +389,173 @@
 
     </div>
 
+</div>
+<!-- Investment / Account Selection Modal -->
+<div class="modal fade" id="accountModal" tabindex="-1" aria-labelledby="accountModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="accountModalLabel">
+                    Select Investment / Account Type
+                </h5>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="row g-4">
+
+                    <!-- Post Office RD -->
+                    <div class="col-md-4">
+                        <div class="card shadow h-100 border-primary">
+                            <div class="card-body text-center">
+
+                                <h5 class="text-primary">
+                                    Post Office RD
+                                </h5>
+
+                                <p class="text-muted">
+                                    Open a Recurring Deposit account with the Post Office.
+                                </p>
+
+                                <a href="/post_office_rd/{{ customer.id }}/"
+                                   class="btn btn-primary">
+                                    Create
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Post Office FD -->
+                    <div class="col-md-4">
+                        <div class="card shadow h-100 border-success">
+                            <div class="card-body text-center">
+
+                                <h5 class="text-success">
+                                    Post Office FD
+                                </h5>
+
+                                <p class="text-muted">
+                                    Open a Fixed Deposit account with the Post Office.
+                                </p>
+
+                                <a href="/post_office_fd/{{ customer.id }}/"
+                                   class="btn btn-success">
+                                    Create
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PLI / RPLI -->
+                    <div class="col-md-4">
+                        <div class="card shadow h-100 border-warning">
+                            <div class="card-body text-center">
+
+                                <h5 class="text-warning">
+                                    PLI / RPLI
+                                </h5>
+
+                                <p class="text-muted">
+                                    Postal Life Insurance & Rural Postal Life Insurance.
+                                </p>
+
+                                <a href="#"
+                                   class="btn btn-warning">
+                                    Create
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LIC -->
+                    <div class="col-md-4">
+                        <div class="card shadow h-100 border-danger">
+                            <div class="card-body text-center">
+
+                                <h5 class="text-danger">
+                                    LIC
+                                </h5>
+
+                                <p class="text-muted">
+                                    Create a Life Insurance Corporation policy.
+                                </p>
+
+                                <a href="#"
+                                   class="btn btn-danger">
+                                    Create
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mutual Fund -->
+                    <div class="col-md-4">
+                        <div class="card shadow h-100 border-info">
+                            <div class="card-body text-center">
+
+                                <h5 class="text-info">
+                                    Mutual Fund
+                                </h5>
+
+                                <p class="text-muted">
+                                    Invest in Mutual Fund schemes.
+                                </p>
+
+                                <a href="#"
+                                   class="btn btn-info text-white">
+                                    Create
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Health Insurance -->
+                    <div class="col-md-4">
+                        <div class="card shadow h-100 border-p">
+                            <div class="card-body text-center">
+
+                                <h5 class="text-primary">
+                                    Health Insurance
+                                </h5>
+
+                                <p class="text-muted">
+                                    Purchase a Health Insurance policy.
+                                </p>
+
+                                <a href="#"
+                                   class="btn btn-secondary">
+                                    Create
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
 </div>
 
 {% endblock %}

@@ -129,3 +129,133 @@ class CustomerDocument(models.Model):
     photo = models.FileField(upload_to='customer_documents/photos/', null=True, blank=True)
     def __str__(self):
         return f"{self.customer.customer_name} - Documents"
+class PostOfficeRD(models.Model):
+    customer = models.ForeignKey(
+        Customer,
+        on_delete=models.CASCADE,
+        related_name='postoffice_rd'
+    )
+    ledger_number = models.CharField(max_length=30)
+    cifid = models.PositiveIntegerField()
+    sb_account_no = models.PositiveIntegerField()
+    account_no=models.PositiveBigIntegerField()
+    aslaas_no = models.PositiveIntegerField()
+    deposit_amount = models.DecimalField(max_digits=12, decimal_places=2)
+    nominee_name = models.CharField(max_length=100)
+    nominee_relationship = models.CharField(max_length=100)
+    open_date = models.DateField()
+    maturity_date = models.DateField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    is_active = models.BooleanField(default=True)
+
+    def __str__(self):
+        return f"{self.customer.customer_name} - Post Office RD"
+    def save(self, *args, **kwargs):
+        if not self.ledger_number:
+            last = PostOfficeRD.objects.order_by('-id').first()
+
+            if last:
+                number = int(last.ledger_number.replace("LD", "")) + 1
+            else:
+                number = 1
+
+            self.ledger_number = f"LRD{number:06d}"
+
+        super().save(*args, **kwargs)
+
+
+class PostOfficeFD(models.Model):
+
+    MODE_CHOICES = (
+        ('Cash', 'Cash'),
+        ('Cheque', 'Cheque'),
+    )
+
+    DEPOSIT_TYPE_CHOICES = (
+        ('KVP', 'KVP'),
+        ('NSC', 'NSC'),
+        ('MIS', 'MIS'),
+        ('1 Year TD', '1 Year TD'),
+        ('2 Year TD', '2 Year TD'),
+        ('3 Year TD', '3 Year TD'),
+        ('5 Year TD', '5 Year TD'),
+    )
+
+    customer = models.ForeignKey(
+        Customer,
+        on_delete=models.CASCADE,
+        related_name='post_office_fd'
+    )
+
+    # Common Details
+    cif_no = models.CharField(max_length=30)
+    sb_account_no = models.CharField(max_length=30)
+
+    # Account Details
+    ledger_no = models.CharField(max_length=30)
+    account_no = models.CharField(max_length=30, unique=True)
+    receipt_no = models.CharField(max_length=30, unique=True)
+
+    mode_of_deposit = models.CharField(
+        max_length=10,
+        choices=MODE_CHOICES
+    )
+
+    cheque_no = models.CharField(
+        max_length=30,
+        blank=True,
+        null=True
+    )
+
+    cheque_date = models.DateField(
+        blank=True,
+        null=True
+    )
+
+    bank_name = models.CharField(
+        max_length=150,
+        blank=True,
+        null=True
+    )
+
+    deposit_type = models.CharField(
+        max_length=20,
+        choices=DEPOSIT_TYPE_CHOICES
+    )
+
+    open_date = models.DateField()
+    maturity_date = models.DateField()
+
+    deposit_amount = models.DecimalField(
+        max_digits=12,
+        decimal_places=2
+    )
+
+    nominee_name = models.CharField(max_length=150)
+
+    nominee_relationship = models.CharField(max_length=100)
+
+    remarks = models.TextField(
+        blank=True,
+        null=True
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    is_active = models.BooleanField(default=True)
+
+    def __str__(self):
+        return f"{self.customer.customer_name} - {self.deposit_type} ({self.account_no})"
+    def save(self, *args, **kwargs):
+        if not self.ledger_no:
+            last = PostOfficeFD.objects.order_by('-id').first()
+
+            if last:
+                number = int(last.ledger_no.replace("LD", "")) + 1
+            else:
+                number = 1
+
+            self.ledger_no = f"LD{number:06d}"
+
+        super().save(*args, **kwargs)

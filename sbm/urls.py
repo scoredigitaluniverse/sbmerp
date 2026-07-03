@@ -28,6 +28,9 @@ urlpatterns = [
     path('add_customer/', views.add_customer, name='add_customer'),
     path('customer/<int:customer_id>/', views.customer_detail, name='customer_detail'),
     path('addcustomer_document/<int:customer_id>/', views.addcustomer_document, name='addcustomer_document'),
+    path('status_update/', views.status_update, name='status_update'),
+    path('post_office_fd/<int:customer_id>/', views.post_office_fd, name='post_office_fd'),
+    path('post_office_rd/<int:customer_id>/', views.post_office_rd, name='post_office_rd'),
 
 ]
 if settings.DEBUG:
